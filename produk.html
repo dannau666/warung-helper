@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Produk - WARUNG HELPER</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .product-form {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 20px;
+    }
+
+    .product-form input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0 15px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+
+    .product-form label {
+      font-weight: bold;
+    }
+
+    .btn-save {
+      background: #15803d;
+      color: white;
+      border: none;
+      padding: 13px;
+      border-radius: 8px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: white;
+      margin-top: 20px;
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+
+    th {
+      background: #dcfce7;
+    }
+
+    .delete-btn {
+      background: #dc2626;
+      color: white;
+      border: none;
+      padding: 8px;
+      border-radius: 6px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 20px;
+      color: #15803d;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="header">
+    <h1>WARUNG HELPER</h1>
+    <p>Manajemen Produk</p>
+  </header>
+
+  <main class="container">
+
+    <a class="back-btn" href="index.html">← Kembali ke Dashboard</a>
+
+    <h2 style="margin-top:20px;">Tambah Produk</h2>
+
+    <form class="product-form" id="productForm">
+
+      <label>Nama Produk</label>
+      <input type="text" id="nama" placeholder="Contoh: Indomie Goreng" required>
+
+      <label>Barcode</label>
+      <input type="text" id="barcode" placeholder="Masukkan barcode (opsional)">
+
+      <label>Harga Beli (Rp)</label>
+      <input type="number" id="beli" min="0" placeholder="Contoh: 2500" required>
+
+      <label>Harga Jual (Rp)</label>
+      <input type="number" id="jual" min="0" placeholder="Contoh: 3000" required>
+
+      <label>Jumlah Stok</label>
+      <input type="number" id="stok" min="0" placeholder="Contoh: 50" required>
+
+      <label>Tanggal Kedaluwarsa</label>
+      <input type="date" id="expired">
+
+      <button type="submit" class="btn-save">
+        + Simpan Produk
+      </button>
+
+    </form>
+
+    <section class="table-wrap">
+      <h2>Daftar Produk</h2>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Barcode</th>
+            <th>Harga Beli</th>
+            <th>Harga Jual</th>
+            <th>Stok</th>
+            <th>Kedaluwarsa</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+
+        <tbody id="productList">
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <script src="produk.js"></script>
+
+</body>
+</html>
