@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laporan - WARUNG HELPER</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .report-container {
+      max-width: 1000px;
+      margin: 25px auto;
+      padding: 15px;
+    }
+    .report-card {
+      background: white;
+      padding: 18px;
+      margin: 12px 0;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #0001;
+    }
+    .report-number {
+      font-size: 24px;
+      font-weight: bold;
+      color: #16834a;
+    }
+    .report-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+    .report-table th, .report-table td {
+      padding: 10px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+    }
+    .table-scroll {
+      overflow-x: auto;
+    }
+    input[type="date"] {
+      padding: 10px;
+      margin: 5px;
+      max-width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="report-container">
+    <h1>📊 Laporan Penjualan</h1>
+
+    <button onclick="location.href='index.html'">
+      ← Kembali ke Dashboard
+    </button>
+
+    <div class="report-card">
+      <h3>Filter Tanggal</h3>
+      <label>Dari tanggal:</label>
+      <input type="date" id="startDate">
+
+      <label>Sampai tanggal:</label>
+      <input type="date" id="endDate">
+
+      <button onclick="renderReport()">Tampilkan</button>
+      <button onclick="resetFilter()">Semua Transaksi</button>
+    </div>
+
+    <div class="report-card">
+      <h3>Total Omzet</h3>
+      <div class="report-number" id="revenue">Rp0</div>
+    </div>
+
+    <div class="report-card">
+      <h3>Jumlah Transaksi</h3>
+      <div class="report-number" id="transactionCount">0</div>
+    </div>
+
+    <div class="report-card">
+      <h3>Estimasi Laba Kotor</h3>
+      <div class="report-number" id="profit">Rp0</div>
+      <small id="profitNote"></small>
+    </div>
+
+    <div class="report-card">
+      <h3>Riwayat Transaksi</h3>
+      <div class="table-scroll">
+        <table class="report-table">
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>ID Transaksi</th>
+              <th>Produk</th>
+              <th>Total</th>
+              <th>Dibayar</th>
+              <th>Kembalian</th>
+              <th>Laba Kotor</th>
+            </tr>
+          </thead>
+          <tbody id="transactionList"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="laporan.js"></script>
+</body>
+</html>
