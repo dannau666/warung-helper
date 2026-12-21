@@ -69,11 +69,12 @@ function addToCart(product) {
     existing.qty++;
   } else {
     cart.push({
-      nama: product.nama,
-      barcode: product.barcode,
-      jual: Number(product.jual),
-      qty: 1
-    });
+  nama: product.nama,
+  barcode: product.barcode,
+  beli: Number(product.beli) || 0,
+  jual: Number(product.jual),
+  qty: 1
+});
   }
 
   renderCart();
