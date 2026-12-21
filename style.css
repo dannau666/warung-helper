@@ -1,0 +1,103 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f3f7f4;
+  color: #1f2937;
+}
+
+.header {
+  background: #15803d;
+  color: white;
+  padding: 25px 20px;
+}
+
+.header h1 {
+  font-size: 25px;
+  margin-bottom: 5px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+  padding: 20px;
+}
+
+.welcome {
+  margin-bottom: 25px;
+}
+
+.welcome h2 {
+  margin-bottom: 8px;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px #0000000d;
+}
+
+.card span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.card h2 {
+  margin-top: 12px;
+  color: #15803d;
+}
+
+.menu {
+  margin-top: 30px;
+}
+
+.menu h2 {
+  margin-bottom: 15px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.menu button {
+  background: white;
+  border: 1px solid #e2e8f0;
+  padding: 20px 10px;
+  border-radius: 12px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.menu button:hover {
+  background: #dcfce7;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #64748b;
+}
+
+@media (min-width: 700px) {
+  .dashboard {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
