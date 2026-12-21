@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Biaya Operasional - WARUNG HELPER</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>💸 Biaya Operasional</h1>
+
+    <button onclick="location.href='index.html'">
+      ← Kembali ke Dashboard
+    </button>
+
+    <section class="card">
+      <h2>Tambah Pengeluaran</h2>
+
+      <label>Tanggal</label>
+      <input type="date" id="tanggal">
+
+      <label>Nama pengeluaran</label>
+      <input type="text" id="nama" placeholder="Contoh: Listrik">
+
+      <label>Kategori</label>
+      <select id="kategori">
+        <option value="Listrik">Listrik</option>
+        <option value="Plastik">Plastik</option>
+        <option value="Transportasi">Transportasi</option>
+        <option value="Kebersihan">Kebersihan</option>
+        <option value="Lainnya">Lainnya</option>
+      </select>
+
+      <label>Jumlah biaya (Rp)</label>
+      <input type="number" id="jumlah" min="1" placeholder="Contoh: 20000">
+
+      <button id="simpanBiaya" class="primary">
+        Simpan Pengeluaran
+      </button>
+    </section>
+
+    <section class="card">
+      <h2>Riwayat Pengeluaran</h2>
+      <h3 id="totalBiaya">Total: Rp0</h3>
+
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Nama</th>
+              <th>Kategori</th>
+              <th>Jumlah</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="daftarBiaya"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="biaya.js"></script>
+</body>
+</html>
