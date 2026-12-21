@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kasir - WARUNG HELPER</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .kasir-box {
+      background: white;
+      padding: 18px;
+      border-radius: 12px;
+      margin-top: 18px;
+    }
+    .kasir-box input {
+      width: 100%;
+      padding: 13px;
+      margin: 8px 0 14px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+    .kasir-box button {
+      padding: 11px 15px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .primary {
+      background: #15803d;
+      color: white;
+    }
+    .danger {
+      background: #dc2626;
+      color: white;
+    }
+    .cart-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 480px;
+    }
+    .cart-table th, .cart-table td {
+      padding: 11px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+    .table-scroll {
+      overflow-x: auto;
+    }
+    .total {
+      color: #15803d;
+      font-size: 25px;
+      font-weight: bold;
+    }
+    .back {
+      display: inline-block;
+      margin-top: 20px;
+      color: #15803d;
+    }
+  </style>
+</head>
+<body>
+
+<header class="header">
+  <h1>WARUNG HELPER</h1>
+  <p>Halaman Kasir</p>
+</header>
+
+<main class="container">
+
+  <a href="index.html" class="back">← Dashboard</a>
+
+  <section class="kasir-box">
+    <h2>Cari Produk</h2>
+    <input
+      id="searchProduct"
+      type="text"
+      placeholder="Masukkan nama atau barcode..."
+    >
+    <div id="searchResults"></div>
+  </section>
+
+  <section class="kasir-box">
+    <h2>Keranjang Belanja</h2>
+    <div class="table-scroll">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Produk</th>
+            <th>Harga</th>
+            <th>Jumlah</th>
+            <th>Subtotal</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="cartList"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="kasir-box">
+    <h2>Pembayaran</h2>
+
+    <p>Total Belanja:</p>
+    <p class="total" id="total">Rp0</p>
+
+    <label>Uang Dibayar (Rp)</label>
+    <input id="payment" type="number" min="0" placeholder="Masukkan uang pelanggan">
+
+    <p>Kembalian:</p>
+    <h2 id="change">Rp0</h2>
+
+    <button class="primary" id="checkout" style="width:100%; margin-top:15px">
+      Selesaikan Transaksi
+    </button>
+  </section>
+
+</main>
+
+<script src="kasir.js"></script>
+</body>
+</html>
