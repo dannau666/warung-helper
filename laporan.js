@@ -32,6 +32,28 @@ function renderReport() {
   const end = document.getElementById("endDate").value;
 
   const transactions = getTransactions();
+  // Ambil biaya operasional
+let expenses = [];
+
+try {
+  expenses = JSON.parse(
+    localStorage.getItem("warungExpenses") || "[]"
+  );
+} catch {
+  expenses = [];
+}
+
+// Filter biaya berdasarkan tanggal laporan
+const filteredExpenses = expenses.filter(item => {
+  if (start && item.tanggal < start) return false;
+  if (end && item.tanggal > end) return false;
+  return true;
+});
+
+const totalExpenses = filteredExpenses.reduce(
+  (sum, item) => sum + Number(item.jumlah || 0),
+  0
+);
 
   const filtered = transactions.filter(transaction => {
     const date = localDate(transaction.tanggal);
@@ -109,6 +131,13 @@ function renderReport() {
 
   document.getElementById("profitNote").textContent =
     `${profitTransactions} dari ${filtered.length} transaksi memiliki data harga beli. Transaksi lama mungkin belum memiliki data tersebut.`;
+  document.getElementById("totalExpenses").textContent =
+  rupiah(totalExpenses);
+
+document.getElementById("netProfit").textContent =
+  profitTransactions > 0
+    ? rupiah(profit - totalExpenses)
+    : "Belum tersedia";
 
   if (filtered.length === 0) {
     const row = document.createElement("tr");
